@@ -14,15 +14,15 @@ export const terrainVertex = /* glsl */ `
     if (abs(p.x) >= 2.0) {
       float side = sign(p.x);
       float span = abs(p.x) - 2.0;
-      float wave = sin(phase + d * .048 + side * 1.1);
-      float curvature = .033 + .029 * wave + .009 * energy;
+      float wave = sin(phase + d * .032 + side * 1.1);
+      float curvature = .015 + .012 * wave + .004 * energy;
       float a = span * curvature;
       float radius = 1.0 / curvature;
       p = vec2(side * (2.0 + (radius - p.y) * sin(a)),
                radius * (1.0 - cos(a)) + p.y * cos(a));
-      float roll = 1.45 * sin(.69 * phase + .035 * d)
-                 + .62 * sin(phase * 1.24 - d * .064);
-      roll *= smoothstep(0., 18., span);
+      float roll = .42 * sin(.69 * phase + .024 * d)
+                 + .16 * sin(phase * 1.24 - d * .042);
+      roll *= smoothstep(0., 26., span);
       p = mat2(cos(roll), sin(roll), -sin(roll), cos(roll)) * p;
     }
     world = vec3(p, -d);

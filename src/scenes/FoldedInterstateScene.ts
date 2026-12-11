@@ -109,7 +109,7 @@ export class FoldedInterstateScene extends BaseScene {
     const dt = Math.min(delta, 0.1)
     const u = this.uniforms
     u.travel.value = (u.travel.value + dt * (9 + 158 * audio.flux)) % PERIOD
-    u.phase.value += dt * (0.23 + 3.8 * audio.meanFlux)
+    u.phase.value += dt * (0.16 + 2.6 * audio.meanFlux)
     u.energy.value = Math.min(1, audio.meanFlux * 3.5)
   }
 
