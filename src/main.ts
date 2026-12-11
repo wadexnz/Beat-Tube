@@ -31,8 +31,8 @@ overlay.prepend(VRButton.createButton(renderer))
 
 // Initialize SceneManager and register scenes
 const sceneManager = new SceneManager(renderer)
-sceneManager.register(new AudioSurfScene(renderer))
 sceneManager.register(new FoldedInterstateScene(renderer))
+sceneManager.register(new AudioSurfScene(renderer))
 sceneManager.register(new PrismBloomScene(renderer))
 sceneManager.register(new NeonGridScene(renderer))
 sceneManager.register(new TerrainScene(renderer))

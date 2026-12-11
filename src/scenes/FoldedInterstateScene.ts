@@ -90,7 +90,7 @@ function buildRoute() {
 
 export class FoldedInterstateScene extends BaseScene {
   private scene = new Scene()
-  private camera = new PerspectiveCamera(79, 1, 0.05, 155)
+  private camera = new PerspectiveCamera(79, window.innerWidth / window.innerHeight, 0.05, 155)
   private uniforms = {
     travel: { value: 0 },
     period: { value: PERIOD },
@@ -102,7 +102,6 @@ export class FoldedInterstateScene extends BaseScene {
     super(renderer)
     this.camera.position.y = 2.55
     this.camera.rotation.x = -0.075
-    this.resize()
   }
 
   update(delta: number, audio: OnsetResult) {
@@ -135,8 +134,10 @@ export class FoldedInterstateScene extends BaseScene {
   }
 
   resize() {
+    this.renderer.setSize(window.innerWidth, window.innerHeight)
     this.camera.aspect = window.innerWidth / window.innerHeight
     this.camera.updateProjectionMatrix()
+    this.render()
   }
 
   dispose() {
