@@ -5,6 +5,7 @@ import { VRButton } from 'three/examples/jsm/webxr/VRButton.js'
 import { OnsetByAverage } from './audio/OnsetByAverage'
 import { SceneManager } from './core/SceneManager'
 import { AudioSurfScene } from './scenes/AudioSurfScene'
+import { FoldedInterstateScene } from './scenes/FoldedInterstateScene'
 import { NeonGridScene } from './scenes/NeonGridScene'
 import { PrismBloomScene } from './scenes/PrismBloomScene'
 import { TerrainScene } from './scenes/TerrainScene'
@@ -31,6 +32,7 @@ overlay.prepend(VRButton.createButton(renderer))
 // Initialize SceneManager and register scenes
 const sceneManager = new SceneManager(renderer)
 sceneManager.register(new AudioSurfScene(renderer))
+sceneManager.register(new FoldedInterstateScene(renderer))
 sceneManager.register(new PrismBloomScene(renderer))
 sceneManager.register(new NeonGridScene(renderer))
 sceneManager.register(new TerrainScene(renderer))
