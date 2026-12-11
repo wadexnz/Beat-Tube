@@ -24,6 +24,8 @@ export const terrainVertex = /* glsl */ `
                  + .16 * sin(phase * 1.24 - d * .042);
       roll *= smoothstep(0., 26., span);
       p = mat2(cos(roll), sin(roll), -sin(roll), cos(roll)) * p;
+      // Stretch after the bend so the inner banks stay joined to the water.
+      p.x += side * .25 * max(0., abs(p.x) - 2.0);
     }
     world = vec3(p, -d);
     tint = color;
